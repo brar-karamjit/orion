@@ -15,6 +15,19 @@ class ToolCallingFakeModel(FakeMessagesListChatModel):
 
 
 class AgentTests(unittest.TestCase):
+    @patch("orion.agent.create_deep_agent")
+    def test_default_and_configured_models(self, create_agent):
+        with patch.dict("os.environ", {}, clear=True):
+            create_orion()
+            self.assertEqual(
+                create_agent.call_args.kwargs["model"], "google_genai:gemini-2.5-flash"
+            )
+        with patch.dict("os.environ", {"ORION_MODEL": "google_genai:custom-model"}):
+            create_orion()
+            self.assertEqual(
+                create_agent.call_args.kwargs["model"], "google_genai:custom-model"
+            )
+
     @patch("orion.kubernetes.subprocess.run")
     def test_orion_delegates_to_kubernetes_engineer(self, run):
         run.return_value = subprocess.CompletedProcess([], 0, "node-1 Ready", "")

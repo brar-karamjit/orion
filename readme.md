@@ -9,19 +9,19 @@ modify the cluster.
 ## Setup
 
 Requirements: Python 3.11 or newer, `kubectl` configured for your homelab, and
-an OpenAI API key.
+a Gemini API key.
 
 ```sh
 python3.11 -m venv .venv  # Or another Python version >= 3.11
 source .venv/bin/activate
 pip install -r requirements.txt
-export OPENAI_API_KEY="your-api-key"
+export GOOGLE_API_KEY="your-gemini-api-key"
 kubectl config current-context
 python -m orion "Check the health of my cluster"
 ```
 
-Orion defaults to `openai:gpt-4.1-mini`. Set `ORION_MODEL` to another
-tool-calling OpenAI model using the `openai:model-name` format if desired.
+Orion defaults to `google_genai:gemini-2.5-flash`. Set `ORION_MODEL` to another
+tool-calling Gemini model using the `google_genai:model-name` format if desired.
 Each invocation is a separate conversation.
 
 If Homebrew Python on macOS reports a `pyexpat` missing-symbol error or a

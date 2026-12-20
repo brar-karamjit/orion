@@ -25,7 +25,7 @@ def create_orion():
         "tools": [list_resources, describe_resource, pod_logs, resource_usage],
     }
     return create_deep_agent(
-        model=os.environ.get("ORION_MODEL", "openai:gpt-4.1-mini"),
+        model=os.environ.get("ORION_MODEL", "google_genai:gemini-2.5-flash"),
         system_prompt=(
             "You are Orion, a homelab assistant. Delegate Kubernetes health "
             "checks and troubleshooting to the kubernetes-engineer subagent. "

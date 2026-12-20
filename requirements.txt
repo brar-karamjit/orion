@@ -1,2 +1,2 @@
 deepagents>=0.7.53,<0.8
-langchain-openai>=1,<2
+langchain-google-genai>=4.5.4,<5

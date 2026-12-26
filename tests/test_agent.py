@@ -27,6 +27,11 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(
                 create_agent.call_args.kwargs["model"], "google_genai:custom-model"
             )
+            self.assertNotIn("checkpointer", create_agent.call_args.kwargs)
+
+        marker = object()
+        create_orion(checkpointer=marker)
+        self.assertIs(create_agent.call_args.kwargs["checkpointer"], marker)
 
     @patch("orion.kubernetes.subprocess.run")
     def test_orion_delegates_to_kubernetes_engineer(self, run):
